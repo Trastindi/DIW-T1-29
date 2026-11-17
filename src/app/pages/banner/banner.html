@@ -1,1 +1,16 @@
-<p>banner works!</p>
+<!-- Banner principal del evento, bloque de vehículos destacados y mapa
+interactivo o estático con la localización y punto de encuentro. -->
+<div id="banner">
+    <h1>I Rally & Concentración Histórica Classic Motor</h1>
+    <h2>Descubre la emoción del rally histórico</h2>
+    <ul>
+        @for (coche of lista(); track coche.id) {
+            <li>
+                <img src={coche.imagen} alt={coche.modelo} />
+                <h3>{coche.modelo}</h3>
+                <p>Año: {coche.anno}</p>
+            </li>
+        }
+    </ul>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3033.6175475378836!2d-3.5491883!3d40.5058395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4233d4159cb073%3A0xd9fd4487358d6a97!2sClasicos%20Motor%20Club!5e0!3m2!1ses!2ses!4v1794929669137!5m2!1ses!2ses" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>

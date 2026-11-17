@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component,inject, computed, input } from '@angular/core';
+import { CochesService } from '../../coches.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,11 @@ import { Component } from '@angular/core';
   styleUrl: './banner.css',
   templateUrl: './banner.html',
 })
-export class Banner {}
+
+export class Banner {
+  private servicio = inject(CochesService);
+
+  anno = input<number>();
+
+  lista = computed(() => this.servicio.obtenerTodos());
+}
