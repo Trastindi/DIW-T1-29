@@ -224,7 +224,17 @@ export class CochesService {
   }
 
   idSiguiente(idActual: number) {
-    const iindice = this.coches.findIndex((l) => l.id === idActual);
-    return this.coches[(iindice + 1) % this.coches.length].id;
+    const indice = this.coches.findIndex((l) => l.id === idActual);
+    return this.coches[(indice + 1) % this.coches.length].id;
+  }
+
+  idAnterior(idActual: number) {
+    const indice = this.coches.findIndex((l) => l.id === idActual);
+    if(indice > 0){
+      return this.coches[(indice - 1) % this.coches.length].id;
+    }
+    else{
+      return this.coches.length
+    }
   }
 }

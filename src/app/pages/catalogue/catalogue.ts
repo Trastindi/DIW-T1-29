@@ -1,8 +1,10 @@
 import { Component, inject, computed } from '@angular/core';
 import { CochesService } from '../../coches.service';
 
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-catalogue',
   styleUrl: './catalogue.css',
   templateUrl: './catalogue.html',

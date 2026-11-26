@@ -15,9 +15,15 @@ export class Detalles {
 
   id = input();
 
-  libro = computed(() => this.servicio.obtenerPorId(Number(this.id())));
+  coche = computed(() => this.servicio.obtenerPorId(Number(this.id())));
+
   siguiente(idActual: number) {
     const idSiguiente = this.servicio.idSiguiente(idActual);
-    this.router.navigate(['/coche', idSiguiente]);
+    this.router.navigate(['/catalogue', idSiguiente]);
+  }
+
+  anterior(idActual: number) {
+    const idAnterior = this.servicio.idAnterior(idActual);
+    this.router.navigate(['/catalogue', idAnterior]);
   }
 }

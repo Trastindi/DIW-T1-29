@@ -1,1 +1,10 @@
-<p>detalles works!</p>
+@if (coche(); as c) {
+  <img [src]="c.imagen" [alt]="c.modelo" class="foto-coche" width="200" height="150" />
+  <h3>{{ c.marca }} {{ c.modelo }}</h3>
+  <p>Año: {{ c.anno }}</p>
+  <p>{{ c.color }}</p>
+  <p>{{ c.historia }}</p>
+
+  <button (click)="anterior(c.id)" > <= Coche anterior</button>
+  <button (click)="siguiente(c.id)" >Siguiente coche =></button>
+}
