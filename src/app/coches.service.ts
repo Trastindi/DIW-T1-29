@@ -40,33 +40,33 @@ export class CochesService {
             historia: "SEAT 600 D de 1967, anunciado en muy buen estado y restaurado con piezas originales, incluida la tapicería. Su propietario lo pone a la venta por falta de uso.",
             imagen: "images/seat-600-d.png"
         },
-        // {
-        //     id: 4,
-        //     marca: 'MERCEDES-BENZ',
-        //     modelo: 'SLK 230 Kompressor Special Edition',
-        //     color: 'Plata',
-        //     anno: 0,
-        //     historia: "Mercedes-Benz SLK de la generación R170 en su versión Special Edition, acabado en color plata. El anuncio destaca elementos específicos de esta edición, como los asientos de cuero perforado y el cuadro de instrumentos con esferas plateadas.",
-        //     imagen: "images/mercedes-benz-slk-230-kompressor-special-edition.png"
-        // },
-        // {
-        //     id: 5,
-        //     marca: 'MORRIS',
-        //     modelo: 'Mini 850',
-        //     color: 'Rojo',
-        //     anno: 1975,
-        //     historia: "Morris Mini 850 matriculado en enero de 1975. Según el anuncio, conserva todas sus piezas originales, tiene 37.642 km y se encuentra en perfecto estado, habiendo permanecido siempre en garaje.",
-        //     imagen: "images/morris-mini-850.png"
-        // },
-        // {
-        //     id: 6,
-        //     marca: 'ROVER',
-        //     modelo: 'Mini 1.3i',
-        //     color: 'Negro',
-        //     anno: 1992,
-        //     historia: "Rover Mini 1.3i de 1992 equipado con neumáticos Yokohama y catalizador y escape Cumbre. El anuncio indica que supera la prueba de emisiones de la ITV y que incorpora numerosos extras.",
-        //     imagen: "images/rover-mini-1-3i.png"
-        // },
+        {
+            id: 4,
+            marca: 'MERCEDES-BENZ',
+            modelo: 'SLK 230 Kompressor Special Edition',
+            color: 'Plata',
+            anno: 0,
+            historia: "Mercedes-Benz SLK de la generación R170 en su versión Special Edition, acabado en color plata. El anuncio destaca elementos específicos de esta edición, como los asientos de cuero perforado y el cuadro de instrumentos con esferas plateadas.",
+            imagen: "images/mercedes-benz-slk-230-kompressor-special-edition.png"
+        },
+        {
+            id: 5,
+            marca: 'MORRIS',
+            modelo: 'Mini 850',
+            color: 'Rojo',
+            anno: 1975,
+            historia: "Morris Mini 850 matriculado en enero de 1975. Según el anuncio, conserva todas sus piezas originales, tiene 37.642 km y se encuentra en perfecto estado, habiendo permanecido siempre en garaje.",
+            imagen: "images/morris-mini-850.png"
+        },
+        {
+            id: 6,
+            marca: 'ROVER',
+            modelo: 'Mini 1.3i',
+            color: 'Negro',
+            anno: 1992,
+            historia: "Rover Mini 1.3i de 1992 equipado con neumáticos Yokohama y catalizador y escape Cumbre. El anuncio indica que supera la prueba de emisiones de la ITV y que incorpora numerosos extras.",
+            imagen: "images/rover-mini-1-3i.png"
+        },
         {
             id: 7,
             marca: 'AUDI',
