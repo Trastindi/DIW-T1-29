@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, computed } from '@angular/core';
+import { CochesService } from '../../coches.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './catalogue.css',
   templateUrl: './catalogue.html',
 })
-export class Catalogue {}
+export class Catalogue {
+  private servicio = inject(CochesService);
+
+  lista = computed(() => this.servicio.obtenerTodos());
+}

@@ -1,1 +1,9 @@
-<p>catalogue works!</p>
+<div class="row g-3">
+  @for (coche of lista(); track coche.id) {
+    <div class="col-12 col-sm-6 col-lg-3">
+      <img [src]="coche.imagen" [alt]="coche.modelo" class="foto-coche" width="200" height="150" />
+      <h3>{{ coche.marca }} {{ coche.modelo }}</h3>
+      <p>Año: {{ coche.anno }}</p>
+    </div>
+  }
+</div>
