@@ -1,10 +1,16 @@
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
-<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
-<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
-<!-- * * * * * * * to get started with your project! * * * * * * * -->
-<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
-<app-index />
-<router-outlet />
+<header>
+  <nav>
+    <strong>{{ title }}</strong>
+    <a routerLink="/home" routerLinkActive="activo">Inicio</a>
+    <a routerLink="/catalogue" routerLinkActive="activo">Catalogo</a>
+    <a routerLink="/register" routerLinkActive="activo">Perfil</a>
+    <a routerLink="/schedule" routerLinkActive="activo">Horario</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <p>© {{ year }} {{ title }} · Todos los derechos reservados</p>
+</footer>
