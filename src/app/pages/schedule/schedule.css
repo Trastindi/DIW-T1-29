@@ -1,0 +1,48 @@
+.evento {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.evento__cabecera {
+  text-align: center;
+  border-bottom: 3px solid #8b1a1a;
+  margin-bottom: 1.5rem;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th {
+  background: #8b1a1a;
+  color: #fff;
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: .6rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background: #f7f2ea;
+}
+
+.etapas li {
+  margin-bottom: .8rem;
+}
+
+.etapas strong {
+  display: block;
+  color: #8b1a1a;
+}
+
+@media (max-width: 600px) {
+  .tabla {
+    font-size: .85rem;
+  }
+}

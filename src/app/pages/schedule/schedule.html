@@ -1,1 +1,40 @@
-<p>schedule works!</p>
+<section class="evento">
+  <header class="evento__cabecera">
+    <h1>I Rally &amp; Concentración Histórica Classic Motor</h1>
+    <p>Itinerario y Programa Oficial · Sábado</p>
+  </header>
+
+  <article class="evento__programa">
+    <h2>Cronograma de actividades</h2>
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Acto</th>
+          <th>Lugar</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of programa; track a.hora) {
+        <tr>
+          <td>{{ a.hora }}</td>
+          <td>{{ a.acto }}</td>
+          <td>{{ a.lugar }}</td>
+        </tr>
+      }
+      </tbody>
+    </table>
+  </article>
+
+  <article class="evento__ruta">
+    <h2>Etapas de la ruta</h2>
+    <ol class="etapas">
+      @for (e of etapas; track e.nombre) {
+      <li>
+        <strong>{{ e.nombre }}</strong>
+        <span>{{ e.descripcion }}</span>
+      </li>
+    }
+    </ol>
+  </article>
+</section>
