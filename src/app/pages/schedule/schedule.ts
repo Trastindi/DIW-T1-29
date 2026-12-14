@@ -13,11 +13,13 @@ export class Schedule implements OnDestroy {
 
   /** Puntos de la ruta (coordenadas orientativas) */
   puntosRuta: { nombre: string; coords: L.LatLngTuple }[] = [
+    { nombre: 'Punto de encuentro · Clasicos Motor Club', coords: [40.50607606923263, -3.5491024690069013] },
     { nombre: 'Salida · Plaza Mayor (Colmenar Viejo)', coords: [40.6597, -3.7655] },
     { nombre: 'Control horario 1 · Manzanares el Real', coords: [40.7288, -3.864] },
     { nombre: 'Parada de comida · Miraflores de la Sierra', coords: [40.8095, -3.7752] },
     { nombre: 'Control horario final · Bustarviejo', coords: [40.853, -3.706] },
     { nombre: 'Llegada · Torrelaguna', coords: [40.8272, -3.5329] },
+    { nombre: 'Despedida y fin de la quedada · Clasicos Motor Club', coords: [40.50607606923263, -3.5491024690069013] },
   ];
 
   constructor() {
@@ -61,7 +63,7 @@ export class Schedule implements OnDestroy {
     {
       hora: '08:00',
       acto: 'Apertura de secretaría y recogida de documentación',
-      lugar: 'Plaza Mayor',
+      lugar: 'Clasicos Motor Club',
     },
     {
       hora: '08:00–09:30',
