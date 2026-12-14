@@ -1,11 +1,54 @@
-<div class="row g-3">
-  @for (coche of lista(); track coche.id) {
-    <div class="col-12 col-sm-6 col-lg-3">
-      <a [routerLink]="['/catalogue', coche.id]">
-        <img [src]="coche.imagen" [alt]="coche.modelo" class="foto-coche" width="200" height="150" />
-        <h3>{{ coche.marca }} {{ coche.modelo }}</h3>
-        <p>Año: {{ coche.anno }}</p>
-      </a>
+<section class="page__section" aria-labelledby="titulo-catalogo">
+  <h1 id="titulo-catalogo" class="page__title">Catálogo de vehículos participantes</h1>
+  <p class="page__lead">Filtra los automóviles inscritos por modelo, categoría o potencia.</p>
+
+  <form class="filters" role="search" aria-label="Filtros del catálogo" (submit)="$event.preventDefault()">
+    <div class="field">
+      <label class="field__label" for="f-busqueda">Marca o modelo</label>
+      <input class="field__input" id="f-busqueda" type="search" placeholder="Ej.: Citroën"
+        [value]="busqueda()" (input)="alCambiarBusqueda($event)" />
     </div>
+
+    <div class="field">
+      <label class="field__label" for="f-categoria">Categoría</label>
+      <select class="field__input" id="f-categoria" [value]="categoria()" (change)="alCambiarCategoria($event)">
+        <option value="">Todas</option>
+        @for (cat of categorias(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="f-potencia">Potencia mínima: {{ potenciaMin() }} CV</label>
+      <input class="field__input" id="f-potencia" type="range" min="0" max="250" step="10"
+        [value]="potenciaMin()" (input)="alCambiarPotencia($event)" />
+    </div>
+
+    <button class="btn btn--outline filters__reset" type="button" (click)="limpiar()">Limpiar filtros</button>
+  </form>
+
+  <p class="catalogue__count" aria-live="polite">
+    Mostrando {{ filtrados().length }} de {{ total() }} vehículos
+  </p>
+
+  @if (filtrados().length === 0) {
+    <p class="catalogue__empty">Ningún vehículo coincide con los filtros seleccionados.</p>
   }
-</div>
+
+  <ul class="grid">
+    @for (coche of filtrados(); track coche.id) {
+      <li>
+        <a class="card card--link" [routerLink]="['/catalogue', coche.id]">
+          <img class="card__img" [src]="coche.imagen"
+            [alt]="coche.marca + ' ' + coche.modelo + ' de ' + coche.anno" width="400" height="300" loading="lazy" />
+          <article class="card__body">
+            <h2 class="card__title">{{ coche.marca }} {{ coche.modelo }}</h2>
+            <p class="card__meta">{{ coche.anno }} · {{ coche.potencia }} CV</p>
+            <span class="tag">{{ coche.categoria }}</span>
+          </article>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

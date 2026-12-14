@@ -1,0 +1,38 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 v.$space-lg;
+  align-items: end;
+  padding: v.$space-md;
+  margin-bottom: v.$space-lg;
+  background: v.$color-paper;
+  border: 1px solid v.$color-leather-light;
+  border-radius: v.$radius-md;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.desktop {
+    grid-template-columns: 2fr 1fr 1fr auto;
+  }
+
+  &__reset {
+    margin-bottom: v.$space-md;
+  }
+}
+
+.catalogue {
+  &__count {
+    font-weight: 600;
+  }
+
+  &__empty {
+    padding: v.$space-lg;
+    background: v.$color-paper;
+    border-left: 4px solid v.$color-burgundy;
+  }
+}

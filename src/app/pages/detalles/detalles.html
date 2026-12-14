@@ -1,10 +1,37 @@
 @if (coche(); as c) {
-  <img [src]="c.imagen" [alt]="c.modelo" class="foto-coche" width="200" height="150" />
-  <h3>{{ c.marca }} {{ c.modelo }}</h3>
-  <p>Año: {{ c.anno }}</p>
-  <p>{{ c.color }}</p>
-  <p>{{ c.historia }}</p>
+  <article class="detail">
+    <img class="detail__img" [src]="c.imagen" [alt]="c.marca + ' ' + c.modelo + ' de ' + c.anno" width="640" height="480" />
 
-  <button (click)="anterior(c.id)" > <= Coche anterior</button>
-  <button (click)="siguiente(c.id)" >Siguiente coche =></button>
+    <div class="detail__info">
+      <h1 class="detail__title">{{ c.marca }} {{ c.modelo }}</h1>
+      <span class="tag tag--green">{{ c.categoria }}</span>
+
+      <section aria-labelledby="ficha">
+        <h2 id="ficha" class="detail__subtitle">Ficha técnica</h2>
+        <dl class="specs">
+          <dt class="specs__term">Año</dt>
+          <dd class="specs__value">{{ c.anno }}</dd>
+          <dt class="specs__term">Categoría</dt>
+          <dd class="specs__value">{{ c.categoria }}</dd>
+          <dt class="specs__term">Potencia</dt>
+          <dd class="specs__value">{{ c.potencia }} CV</dd>
+          <dt class="specs__term">Color</dt>
+          <dd class="specs__value">{{ c.color }}</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="historial">
+        <h2 id="historial" class="detail__subtitle">Historial</h2>
+        <p>{{ c.historia }}</p>
+      </section>
+
+      <div class="detail__actions">
+        <button class="btn btn--outline" type="button" (click)="anterior(c.id)">&larr; Anterior</button>
+        <a class="btn btn--outline" routerLink="/catalogue">Volver al catálogo</a>
+        <button class="btn btn--outline" type="button" (click)="siguiente(c.id)">Siguiente &rarr;</button>
+      </div>
+    </div>
+  </article>
+} @else {
+  <p>Cargando ficha del vehículo…</p>
 }

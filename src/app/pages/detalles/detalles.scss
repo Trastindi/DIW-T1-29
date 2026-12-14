@@ -1,0 +1,61 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-lg;
+
+  @include m.tablet {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  &__img {
+    width: 100%;
+    border: 6px solid v.$color-paper;
+    box-shadow: v.$shadow-card;
+
+    @include m.tablet {
+      width: 45%;
+    }
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__title {
+    margin-bottom: v.$space-sm;
+  }
+
+  &__subtitle {
+    margin-top: v.$space-lg;
+    font-size: v.$font-size-md;
+    border-bottom: 1px solid v.$color-leather;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-sm;
+    margin-top: v.$space-lg;
+  }
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: v.$space-xs v.$space-lg;
+  margin: 0;
+
+  &__term {
+    font-weight: 700;
+    color: v.$color-leather;
+  }
+
+  &__value {
+    margin: 0;
+    font-family: v.$font-mono;
+  }
+}
