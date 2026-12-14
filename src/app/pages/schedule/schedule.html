@@ -1,40 +1,68 @@
-<section class="evento">
-  <header class="evento__cabecera">
-    <h1>I Rally &amp; Concentración Histórica Classic Motor</h1>
-    <p>Itinerario y Programa Oficial · Sábado</p>
+<section class="event" aria-labelledby="titulo-programa">
+  <header class="event__header">
+    <h1 id="titulo-programa" class="page__title">Itinerario y programa oficial</h1>
+    <p class="page__lead">I Rally &amp; Concentración Histórica Classic Motor · Jornada del sábado</p>
   </header>
 
-  <article class="evento__programa">
+  <article class="event__block">
     <h2>Cronograma de actividades</h2>
-    <table class="tabla">
-      <thead>
-        <tr>
-          <th>Hora</th>
-          <th>Acto</th>
-          <th>Lugar</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (a of programa; track a.hora) {
-        <tr>
-          <td>{{ a.hora }}</td>
-          <td>{{ a.acto }}</td>
-          <td>{{ a.lugar }}</td>
-        </tr>
-      }
-      </tbody>
-    </table>
+    <div class="event__scroll">
+      <table class="table">
+        <caption class="visually-hidden">Cronograma de actividades de la jornada</caption>
+        <thead>
+          <tr class="table__head">
+            <th class="table__cell" scope="col">Hora</th>
+            <th class="table__cell" scope="col">Acto</th>
+            <th class="table__cell" scope="col">Lugar</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of programa; track a.hora) {
+            <tr>
+              <th class="table__cell table__time" scope="row">{{ a.hora }}</th>
+              <td class="table__cell">{{ a.acto }}</td>
+              <td class="table__cell">{{ a.lugar }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </article>
 
-  <article class="evento__ruta">
-    <h2>Etapas de la ruta</h2>
-    <ol class="etapas">
+  <article class="event__block">
+    <h2>Mapa de las etapas de la ruta</h2>
+    <figure class="route">
+      <svg class="route__svg" viewBox="0 0 800 300" role="img" aria-labelledby="route-title route-desc">
+        <title id="route-title">Esquema de la ruta del rally</title>
+        <desc id="route-desc">Recorrido desde la salida en la Plaza Mayor, tramo urbano, etapa 1, parada de comida, etapa 2 y llegada.</desc>
+        <rect width="800" height="300" fill="#fffaf0" />
+        <path d="M60 220 C140 220 150 120 240 130 S360 60 440 120 S560 220 640 160 S720 80 740 90"
+          fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="14 8" stroke-linecap="round" />
+        <g fill="#0b3d2a" stroke="#fffaf0" stroke-width="3">
+          <circle cx="60" cy="220" r="12" />
+          <circle cx="240" cy="130" r="12" />
+          <circle cx="440" cy="120" r="12" />
+          <circle cx="640" cy="160" r="12" />
+        </g>
+        <circle cx="740" cy="90" r="14" fill="#6b1d2e" stroke="#fffaf0" stroke-width="3" />
+        <g font-family="Georgia, serif" font-size="16" fill="#231a12">
+          <text x="30" y="258">Salida · Plaza Mayor</text>
+          <text x="185" y="108">Tramo urbano</text>
+          <text x="380" y="98">Etapa 1 (45 km)</text>
+          <text x="570" y="200">Comida · Etapa 2 (40 km)</text>
+          <text x="640" y="68">Llegada</text>
+        </g>
+      </svg>
+      <figcaption class="route__caption">Esquema orientativo de la ruta. Las distancias son aproximadas.</figcaption>
+    </figure>
+
+    <ol class="stages">
       @for (e of etapas; track e.nombre) {
-      <li>
-        <strong>{{ e.nombre }}</strong>
-        <span>{{ e.descripcion }}</span>
-      </li>
-    }
+        <li class="stages__item">
+          <strong class="stages__name">{{ e.nombre }}</strong>
+          <span class="stages__desc">{{ e.descripcion }}</span>
+        </li>
+      }
     </ol>
   </article>
 </section>

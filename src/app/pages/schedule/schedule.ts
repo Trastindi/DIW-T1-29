@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-schedule',
-  standalone: true,
   styleUrl: './schedule.scss',
   templateUrl: './schedule.html',
 })

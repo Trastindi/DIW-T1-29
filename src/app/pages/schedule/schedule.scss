@@ -1,48 +1,58 @@
-.evento {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1rem;
-  font-family: system-ui, sans-serif;
+@use "variables" as v;
+@use "mixins" as m;
+
+.event {
+  &__block {
+    margin-bottom: v.$space-xl;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
 }
 
-.evento__cabecera {
-  text-align: center;
-  border-bottom: 3px solid #8b1a1a;
-  margin-bottom: 1.5rem;
+.route {
+  margin: 0 0 v.$space-lg;
+  border: v.$border-width solid v.$color-leather;
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__caption {
+    padding: v.$space-sm v.$space-md;
+    background: v.$color-paper;
+    color: v.$color-ink-soft;
+    font-size: v.$font-size-sm;
+  }
 }
 
-.tabla {
-  width: 100%;
-  border-collapse: collapse;
-}
+.stages {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-sm;
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
 
-.tabla th {
-  background: #8b1a1a;
-  color: #fff;
-  text-align: left;
-}
+  @include m.tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-.tabla th,
-.tabla td {
-  padding: .6rem;
-  border-bottom: 1px solid #ddd;
-}
+  &__item {
+    padding: v.$space-sm v.$space-md;
+    background: v.$color-paper;
+    border-left: 4px solid v.$color-racing-green;
+  }
 
-.tabla tbody tr:nth-child(even) {
-  background: #f7f2ea;
-}
+  &__name {
+    margin-right: v.$space-sm;
+    color: v.$color-racing-green;
+  }
 
-.etapas li {
-  margin-bottom: .8rem;
-}
-
-.etapas strong {
-  display: block;
-  color: #8b1a1a;
-}
-
-@media (max-width: 600px) {
-  .tabla {
-    font-size: .85rem;
+  &__desc {
+    color: v.$color-ink-soft;
   }
 }

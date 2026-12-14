@@ -1,7 +1,76 @@
-.foto-coche {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  object-position: center;
+@use "variables" as v;
+@use "mixins" as m;
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 360px;
+  margin: 0 (-(v.$space-md)) v.$space-xl;
+  padding: v.$space-xl v.$space-md;
+  background:
+    linear-gradient(rgba(7, 42, 29, 0.78), rgba(77, 20, 33, 0.78)),
+    url('/images/jaguar-e-type.png') center / cover no-repeat;
+  color: v.$color-white;
+
+  @include m.tablet {
+    min-height: 460px;
+    padding: v.$space-xxl;
+    margin: 0 0 v.$space-xl;
+    border-radius: v.$radius-md;
+  }
+
+  &__content {
+    max-width: 640px;
+  }
+
+  &__kicker {
+    margin: 0 0 v.$space-sm;
+    color: v.$color-gold;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: v.$font-size-sm;
+  }
+
+  &__title {
+    color: v.$color-white;
+  }
+
+  &__text {
+    font-size: v.$font-size-md;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+  }
+
+  &__secondary {
+    color: v.$color-white;
+    border-color: v.$color-chrome;
+
+    &:hover {
+      color: v.$color-ink;
+      background: v.$color-chrome;
+      border-color: v.$color-chrome;
+    }
+  }
+}
+
+.featured {
+  margin-bottom: v.$space-xl;
+}
+
+.location {
+  &__map {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: v.$border-width solid v.$color-leather;
+
+    @include m.tablet {
+      height: 450px;
+    }
+  }
 }

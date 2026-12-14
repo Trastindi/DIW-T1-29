@@ -1,31 +1,42 @@
-<div id="banner" class="container">
-  <h1>I Rally & Concentración Histórica Classic Motor</h1>
-  <h2>Descubre la emoción del rally histórico</h2>
-
-  <div class="row g-3">
-    @for (coche of lista(); track coche.id) {
-      @if (coche.id < 5) {
-        <div class="col-12 col-sm-6 col-lg-3">
-          <img
-            [src]="coche.imagen"
-            [alt]="coche.modelo"
-            class="foto-coche"
-            width="200"
-            height="150"
-          />
-          <h3>{{ coche.marca }} {{ coche.modelo }}</h3>
-          <p>Año: {{ coche.anno }}</p>
-        </div>
-      }
-    }
+<section class="hero" aria-labelledby="titulo-evento">
+  <div class="hero__content">
+    <p class="hero__kicker">Classic Motor Club presenta</p>
+    <h1 id="titulo-evento" class="hero__title">I Rally &amp; Concentración Histórica Classic Motor</h1>
+    <p class="hero__text">Una jornada de regularidad, mecánica y elegancia con los automóviles más emblemáticos de la historia del motor.</p>
+    <div class="hero__actions">
+      <a class="btn" routerLink="/register">Inscríbete</a>
+      <a class="btn btn--outline hero__secondary" routerLink="/schedule">Ver programa</a>
+    </div>
   </div>
+</section>
+
+<section class="featured" aria-labelledby="titulo-destacados">
+  <h2 id="titulo-destacados" class="page__title">Vehículos destacados</h2>
+  <ul class="grid">
+    @for (coche of destacados(); track coche.id) {
+      <li>
+        <a class="card card--link" [routerLink]="['/catalogue', coche.id]">
+          <img class="card__img" [src]="coche.imagen" [alt]="coche.marca + ' ' + coche.modelo + ' de ' + coche.anno" width="400" height="300" loading="lazy" />
+          <article class="card__body">
+            <h3 class="card__title">{{ coche.marca }} {{ coche.modelo }}</h3>
+            <p class="card__meta">{{ coche.anno }} · {{ coche.potencia }} CV</p>
+          </article>
+        </a>
+      </li>
+    }
+  </ul>
+  <p><a class="btn btn--secondary" routerLink="/catalogue">Ver todo el catálogo</a></p>
+</section>
+
+<section class="location" aria-labelledby="titulo-mapa">
+  <h2 id="titulo-mapa" class="page__title">Localización y punto de encuentro</h2>
+  <p>Punto de encuentro: sede del Classic Motor Club. Apertura de secretaría a las 08:00.</p>
   <iframe
+    class="location__map"
+    title="Mapa con la localización y el punto de encuentro del evento"
     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3033.6175475378836!2d-3.5491883!3d40.5058395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4233d4159cb073%3A0xd9fd4487358d6a97!2sClasicos%20Motor%20Club!5e0!3m2!1ses!2ses!4v1794929669137!5m2!1ses!2ses"
-    width="600"
-    height="450"
-    style="border: 0"
-    allowfullscreen=""
+    allowfullscreen
     loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"
   ></iframe>
-</div>
+</section>
