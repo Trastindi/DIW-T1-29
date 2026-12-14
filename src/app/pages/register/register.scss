@@ -1,0 +1,46 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.register {
+  max-width: 900px;
+
+  &__group {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: v.$space-lg;
+    margin: 0 0 v.$space-lg;
+    padding: v.$space-md;
+    background: v.$color-paper;
+    border: 1px solid v.$color-leather-light;
+    border-radius: v.$radius-md;
+
+    @include m.tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__legend {
+    padding: 0 v.$space-sm;
+    font-family: v.$font-heading;
+    font-size: v.$font-size-md;
+    color: v.$color-racing-green;
+  }
+
+  &__check {
+    display: flex;
+    gap: v.$space-sm;
+    align-items: center;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+  }
+}
+
+.success {
+  padding: v.$space-lg;
+  background: v.$color-paper;
+  border-left: 6px solid v.$color-success;
+}

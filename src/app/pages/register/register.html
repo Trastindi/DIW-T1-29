@@ -1,1 +1,111 @@
-<p>register works!</p>
+@if (inscrito()) {
+  <section class="success" aria-labelledby="titulo-ok">
+    <h1 id="titulo-ok" class="page__title">Inscripción recibida</h1>
+    <p role="status">Hemos registrado a {{ inscrito() }}. Recibirás la confirmación por correo electrónico.</p>
+    <button class="btn" type="button" (click)="reiniciar()">Nueva inscripción</button>
+  </section>
+} @else {
+<section aria-labelledby="titulo-registro">
+  <h1 id="titulo-registro" class="page__title">Inscripción al rally</h1>
+  <p class="page__lead">Completa los datos del participante y del vehículo. Todos los campos son obligatorios.</p>
+
+  <form class="register" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <fieldset class="register__group">
+      <legend class="register__legend">Datos del participante</legend>
+        <div class="field">
+          <label class="field__label" for="r-nombre">Nombre y apellidos</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('nombre')" id="r-nombre" type="text" formControlName="nombre" autocomplete="name"
+            [attr.aria-invalid]="invalido('nombre')" aria-describedby="r-nombre-err" />
+          
+          @if (invalido('nombre')) { <p class="field__error" id="r-nombre-err" role="alert">Introduce al menos 3 caracteres.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-dni">DNI / NIE</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('dni')" id="r-dni" type="text" formControlName="dni" autocomplete="off"
+            [attr.aria-invalid]="invalido('dni')" aria-describedby="r-dni-err" />
+          
+          @if (invalido('dni')) { <p class="field__error" id="r-dni-err" role="alert">Formato no válido (ej.: 12345678Z).</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-email">Correo electrónico</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('email')" id="r-email" type="email" formControlName="email" autocomplete="email"
+            [attr.aria-invalid]="invalido('email')" aria-describedby="r-email-err" />
+          
+          @if (invalido('email')) { <p class="field__error" id="r-email-err" role="alert">Introduce un correo válido.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-tel">Teléfono móvil</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('telefono')" id="r-tel" type="tel" formControlName="telefono" autocomplete="tel"
+            [attr.aria-invalid]="invalido('telefono')" aria-describedby="r-tel-err" />
+          
+          @if (invalido('telefono')) { <p class="field__error" id="r-tel-err" role="alert">Introduce 9 dígitos que empiecen por 6, 7, 8 o 9.</p> }
+        </div>
+    </fieldset>
+
+    <fieldset class="register__group">
+      <legend class="register__legend">Datos del vehículo</legend>
+        <div class="field">
+          <label class="field__label" for="r-marca">Marca</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('marca')" id="r-marca" type="text" formControlName="marca" 
+            [attr.aria-invalid]="invalido('marca')" aria-describedby="r-marca-err" />
+          
+          @if (invalido('marca')) { <p class="field__error" id="r-marca-err" role="alert">La marca es obligatoria.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-modelo">Modelo</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('modelo')" id="r-modelo" type="text" formControlName="modelo" 
+            [attr.aria-invalid]="invalido('modelo')" aria-describedby="r-modelo-err" />
+          
+          @if (invalido('modelo')) { <p class="field__error" id="r-modelo-err" role="alert">El modelo es obligatorio.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-anno">Año de fabricación</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('anno')" id="r-anno" type="number" formControlName="anno" 
+            [attr.aria-invalid]="invalido('anno')" aria-describedby="r-anno-err" />
+          
+          @if (invalido('anno')) { <p class="field__error" id="r-anno-err" role="alert">El vehículo debe tener al menos 25 años y ser posterior a 1886.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-mat">Matrícula</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('matricula')" id="r-mat" type="text" formControlName="matricula" 
+            [attr.aria-invalid]="invalido('matricula')" aria-describedby="r-mat-err" />
+          
+          @if (invalido('matricula')) { <p class="field__error" id="r-mat-err" role="alert">Matrícula no válida (ej.: 1234BCD o M-1234-AB).</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-cat">Categoría</label>
+          <select class="field__input" [class.field__input--invalid]="invalido('categoria')" id="r-cat" formControlName="categoria"
+            [attr.aria-invalid]="invalido('categoria')" aria-describedby="r-cat-err">
+            <option value="">Selecciona una categoría</option>
+            @for (c of categorias; track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+          @if (invalido('categoria')) { <p class="field__error" id="r-cat-err" role="alert">Selecciona una categoría.</p> }
+        </div>
+        <div class="field">
+          <label class="field__label" for="r-pot">Potencia (CV)</label>
+          <input class="field__input" [class.field__input--invalid]="invalido('potencia')" id="r-pot" type="number" formControlName="potencia" 
+            [attr.aria-invalid]="invalido('potencia')" aria-describedby="r-pot-err" />
+          
+          @if (invalido('potencia')) { <p class="field__error" id="r-pot-err" role="alert">Introduce una potencia entre 1 y 1000 CV.</p> }
+        </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="register__check">
+        <input type="checkbox" formControlName="condiciones" [attr.aria-invalid]="invalido('condiciones')" aria-describedby="r-cond-err" />
+        Acepto el reglamento y las condiciones de participación.
+      </label>
+      @if (invalido('condiciones')) { <p class="field__error" id="r-cond-err" role="alert">Debes aceptar las condiciones.</p> }
+    </div>
+
+    @if (enviado() && form.invalid) {
+      <p class="field__error" role="alert">Revisa los campos marcados antes de enviar.</p>
+    }
+
+    <div class="register__actions">
+      <button class="btn" type="submit">Enviar inscripción</button>
+      <button class="btn btn--outline" type="button" (click)="reiniciar()">Limpiar</button>
+    </div>
+  </form>
+</section>
+}
