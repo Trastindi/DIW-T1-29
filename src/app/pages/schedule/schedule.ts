@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, OnDestroy, afterNextRender, viewChild } from '@angular/core';
+import * as L from 'leaflet';
 
 @Component({
   imports: [],
@@ -6,7 +7,56 @@ import { Component } from '@angular/core';
   styleUrl: './schedule.scss',
   templateUrl: './schedule.html',
 })
-export class Schedule {
+export class Schedule implements OnDestroy {
+  private contenedorMapa = viewChild.required<ElementRef<HTMLDivElement>>('mapa');
+  private mapa?: L.Map;
+
+  /** Puntos de la ruta (coordenadas orientativas) */
+  puntosRuta: { nombre: string; coords: L.LatLngTuple }[] = [
+    { nombre: 'Salida · Plaza Mayor (Colmenar Viejo)', coords: [40.6597, -3.7655] },
+    { nombre: 'Control horario 1 · Manzanares el Real', coords: [40.7288, -3.864] },
+    { nombre: 'Parada de comida · Miraflores de la Sierra', coords: [40.8095, -3.7752] },
+    { nombre: 'Control horario final · Bustarviejo', coords: [40.853, -3.706] },
+    { nombre: 'Llegada · Torrelaguna', coords: [40.8272, -3.5329] },
+  ];
+
+  constructor() {
+    afterNextRender(() => this.crearMapa());
+  }
+
+  private crearMapa() {
+    this.mapa = L.map(this.contenedorMapa().nativeElement, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(this.mapa);
+
+    const linea = L.polyline(
+      this.puntosRuta.map((p) => p.coords),
+      { color: '#6b1d2e', weight: 5, dashArray: '10 8' },
+    ).addTo(this.mapa);
+
+    this.puntosRuta.forEach((p, i) => {
+      const final = i === this.puntosRuta.length - 1;
+      L.circleMarker(p.coords, {
+        radius: 9,
+        color: '#fffaf0',
+        weight: 3,
+        fillColor: i === 0 || final ? '#6b1d2e' : '#0b3d2a',
+        fillOpacity: 1,
+      })
+        .bindTooltip(p.nombre)
+        .bindPopup(`<strong>${i === 0 ? 'Salida' : final ? 'Llegada' : 'Punto ' + i}</strong><br>${p.nombre}`)
+        .addTo(this.mapa!);
+    });
+
+    this.mapa.fitBounds(linea.getBounds(), { padding: [30, 30] });
+  }
+
+  ngOnDestroy() {
+    this.mapa?.remove();
+  }
+
   programa = [
     {
       hora: '08:00',

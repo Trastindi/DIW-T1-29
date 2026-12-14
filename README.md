@@ -12,6 +12,7 @@ Trabajo evaluable DIW-T1 · Joyfe · DAW · Navidad 2026/2027.
 
 - Angular (solo Standalone Components) con `provideRouter`: `/home`, `/catalogue`, `/catalogue/:id`, `/schedule`, `/register` y `/guia-estilo`.
 - Signals (`signal`, `computed`) para el filtrado en tiempo real del catálogo (texto, categoría y potencia mínima).
+- Mapa del itinerario con Leaflet y OpenStreetMap (`schedule.ts`), con carga diferida de la ruta.
 - Datos desde un JSON local: `public/data/coches.json`, leído con `HttpClient`.
 - SCSS modular en `src/styles/` con tokens centralizados en `_variables.scss` (colores, fuentes, espaciados, puntos de ruptura). Sin frameworks CSS.
 - Metodología BEM, con un máximo de 3 niveles de anidamiento en SCSS.
