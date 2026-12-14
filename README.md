@@ -1,59 +1,42 @@
-# DIWT129
+# I Rally & Concentración Histórica Classic Motor (DIW-T1-29)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Frontend de la plataforma web oficial del I Rally & Concentración Histórica Classic Motor.
+Trabajo evaluable DIW-T1 · Joyfe · DAW · Navidad 2026/2027.
 
-## Development server
+## Enlaces
 
-To start a local development server, run:
+- Repositorio público: https://github.com/Trastindi/DIW-T1-29
+- Aplicación desplegada en producción: https://trastindi.github.io/DIW-T1-29/
 
-```bash
-ng serve
-```
+## Tecnologías y decisiones
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular (solo Standalone Components) con `provideRouter`: `/home`, `/catalogue`, `/catalogue/:id`, `/schedule`, `/register` y `/guia-estilo`.
+- Signals (`signal`, `computed`) para el filtrado en tiempo real del catálogo (texto, categoría y potencia mínima).
+- Datos desde un JSON local: `public/data/coches.json`, leído con `HttpClient`.
+- SCSS modular en `src/styles/` con tokens centralizados en `_variables.scss` (colores, fuentes, espaciados, puntos de ruptura). Sin frameworks CSS.
+- Metodología BEM, con un máximo de 3 niveles de anidamiento en SCSS.
+- Mobile-first con media queries en 375px, 768px y 1440px (mixins en `_mixins.scss`).
+- HTML5 semántico, `lang="es"`, `alt` en todas las imágenes y `:focus-visible` global.
+- Formulario de inscripción con Reactive Forms y validación de campos.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Ejecución local
 
 ```bash
-ng build
+npm install
+npm start      # http://localhost:4200
+npm run build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Despliegue
 
-## Running unit tests
+GitHub Pages mediante GitHub Actions (`.github/workflows/deploy.yml`), con `404.html` como fallback de rutas.
+También se incluye `vercel.json` para desplegar en Vercel.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Declaración de uso de herramientas de apoyo e Inteligencia Artificial
 
-```bash
-ng test
-```
+- Herramientas consultadas: asistente de IA (Perplexity Computer) y documentación oficial de Angular.
+- Áreas con asistencia: migración a SCSS y tokens, estructura BEM, filtro con Signals en el catálogo, formulario reactivo, guía de estilo, tests y configuración de despliegue. Los datos de potencia y categoría de los vehículos son aproximados.
+- Validaciones realizadas: compilación de producción sin errores ni avisos, tests unitarios, revisión visual a 375px, 768px y 1440px y revisión manual del código.
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+> «El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
