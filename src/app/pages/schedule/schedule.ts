@@ -101,6 +101,7 @@ export class Schedule implements OnDestroy {
       descripcion: 'Unos 40 km de montaña o valle, con prueba de regularidad opcional.',
     },
     { nombre: 'Control horario final', descripcion: 'Comprobación de tiempos.' },
-    { nombre: 'Llegada', descripcion: 'Desfile final y parque cerrado de exposición.' },
+    { nombre: 'Llegada', descripcion: 'Desfile final y vuelta al club.' },
+    { nombre: 'Fin', descripcion: 'Exposición estatica' },
   ];
 }
