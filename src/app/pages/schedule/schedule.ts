@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   imports: [],
   selector: 'app-schedule',
   standalone: true,
-  styleUrl: './schedule.css',
+  styleUrl: './schedule.scss',
   templateUrl: './schedule.html',
 })
 export class Schedule {

@@ -1,0 +1,20 @@
+@use "variables" as v;
+
+// Mixins mobile-first: estilos base para móvil, se amplían con min-width.
+@mixin mobile {
+  @media (min-width: v.$bp-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: v.$bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: v.$bp-desktop) {
+    @content;
+  }
+}

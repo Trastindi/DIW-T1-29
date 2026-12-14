@@ -6,7 +6,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
   imports: [RouterLink],
   selector: 'app-catalogue',
-  styleUrl: './catalogue.css',
+  styleUrl: './catalogue.scss',
   templateUrl: './catalogue.html',
 })
 export class Catalogue {

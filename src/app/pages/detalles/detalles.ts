@@ -6,7 +6,7 @@ import { CochesService } from '../../coches.service';
 @Component({
   imports: [],
   selector: 'app-detalles',
-  styleUrl: './detalles.css',
+  styleUrl: './detalles.scss',
   templateUrl: './detalles.html',
 })
 export class Detalles {

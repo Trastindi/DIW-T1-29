@@ -1,0 +1,71 @@
+@use "variables" as v;
+@use 'mixins' as m;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: v.$color-cream;
+  color: v.$color-ink;
+  font-family: v.$font-body;
+  font-size: v.$font-size-base;
+  line-height: v.$line-height-base;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: v.$font-heading;
+  color: v.$color-racing-green;
+  line-height: 1.2;
+  margin: 0 0 v.$space-md;
+}
+
+h1 {
+  font-size: v.$font-size-xl;
+}
+h2 {
+  font-size: v.$font-size-lg;
+}
+h3 {
+  font-size: v.$font-size-md;
+}
+h4 {
+  font-size: v.$font-size-base;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@include m.tablet {
+  h1 {
+    font-size: v.$font-size-xxl;
+  }
+  h2 {
+    font-size: v.$font-size-xl;
+  }
+}
+
+p {
+  margin: 0 0 v.$space-md;
+}
+
+a {
+  color: v.$color-burgundy;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Indicador visual de foco de teclado (WCAG 2.4.7)
+:focus-visible {
+  outline: 3px solid v.$color-gold;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px v.$color-racing-green-dark;
+}

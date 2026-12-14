@@ -4,7 +4,7 @@ import { CochesService } from '../../coches.service';
 @Component({
   imports: [],
   selector: 'app-index',
-  styleUrl: './index.css',
+  styleUrl: './index.scss',
   templateUrl: './index.html',
 })
 export class Index {

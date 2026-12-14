@@ -4,12 +4,15 @@ import { Catalogue } from './pages/catalogue/catalogue';
 import { Register } from './pages/register/register';
 import { Schedule } from './pages/schedule/schedule';
 import { Detalles } from './pages/detalles/detalles';
+import { Styles } from './pages/styles/styles';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: Index },
-  { path: 'catalogue', component: Catalogue },
-  { path: 'catalogue/:id', component: Detalles},
-  { path: 'register', component: Register },
-  { path: 'schedule', component: Schedule }
+  { path: 'home', component: Index, title: 'Inicio · I Rally Classic Motor' },
+  { path: 'catalogue', component: Catalogue, title: 'Catálogo de vehículos · I Rally Classic Motor' },
+  { path: 'catalogue/:id', component: Detalles, title: 'Ficha técnica · I Rally Classic Motor' },
+  { path: 'register', component: Register, title: 'Inscripción · I Rally Classic Motor' },
+  { path: 'schedule', component: Schedule, title: 'Itinerario y programa · I Rally Classic Motor' },
+  { path: 'guia-estilo', component: Styles, title: 'Guía de estilo · I Rally Classic Motor' },
+  { path: '**', redirectTo: 'home' },
 ];

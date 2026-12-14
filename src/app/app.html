@@ -1,16 +1,29 @@
-<header>
-  <nav>
-    <strong>{{ title }}</strong>
-    <a routerLink="/home" routerLinkActive="activo">Inicio</a>
-    <a routerLink="/catalogue" routerLinkActive="activo">Catalogo</a>
-    <a routerLink="/register" routerLinkActive="activo">Formulario</a>
-    <a routerLink="/schedule" routerLinkActive="activo">Horario</a>
-  </nav>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" routerLink="/home">
+      <img class="site-header__logo" src="logo.ico" alt="Logotipo de Classic Motor Club" width="40" height="40" />
+      <span class="site-header__title">I Rally Classic Motor</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" routerLink="/home" routerLinkActive="nav__link--active">Inicio</a></li>
+        <li><a class="nav__link" routerLink="/catalogue" routerLinkActive="nav__link--active">Catálogo</a></li>
+        <li><a class="nav__link" routerLink="/schedule" routerLinkActive="nav__link--active">Programa</a></li>
+        <li><a class="nav__link" routerLink="/register" routerLinkActive="nav__link--active">Inscripción</a></li>
+        <li><a class="nav__link" routerLink="/guia-estilo" routerLinkActive="nav__link--active">Guía de estilo</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-<main>
+
+<main id="contenido" class="container page">
   <router-outlet />
 </main>
 
-<footer>
-  <p>© {{ year }} {{ title }} · Todos los derechos reservados</p>
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__text">© {{ year }} Classic Motor Club · I Rally &amp; Concentración Histórica</p>
+  </div>
 </footer>

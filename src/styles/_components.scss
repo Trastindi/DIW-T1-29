@@ -1,0 +1,238 @@
+@use "variables" as v;
+@use 'mixins' as m;
+
+// ---------- Contenedor ----------
+.container {
+  width: 100%;
+  max-width: v.$container-max;
+  margin: 0 auto;
+  padding: 0 v.$space-md;
+}
+
+.page {
+  padding: v.$space-lg 0 v.$space-xxl;
+}
+
+.page__title {
+  border-bottom: v.$border-width solid v.$color-leather;
+  padding-bottom: v.$space-sm;
+}
+
+.page__lead {
+  color: v.$color-ink-soft;
+  font-style: italic;
+}
+
+// ---------- Botones ----------
+.btn {
+  display: inline-block;
+  padding: v.$space-sm v.$space-lg;
+  border: v.$border-width solid v.$color-racing-green;
+  border-radius: v.$radius-sm;
+  background: v.$color-racing-green;
+  color: v.$color-white;
+  font-family: v.$font-body;
+  font-size: v.$font-size-base;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.1s;
+
+  &:hover {
+    background: v.$color-racing-green-light;
+    border-color: v.$color-racing-green-light;
+  }
+
+  &:active {
+    transform: translateY(1px);
+    background: v.$color-racing-green-dark;
+  }
+
+  &:disabled,
+  &--disabled {
+    background: v.$color-chrome;
+    border-color: v.$color-chrome-dark;
+    color: v.$color-ink-soft;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    background: v.$color-burgundy;
+    border-color: v.$color-burgundy;
+
+    &:hover {
+      background: v.$color-burgundy-dark;
+      border-color: v.$color-burgundy-dark;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: v.$color-racing-green;
+
+    &:hover {
+      background: v.$color-racing-green;
+      color: v.$color-white;
+    }
+  }
+}
+
+// ---------- Tarjeta ----------
+.card {
+  display: flex;
+  flex-direction: column;
+  background: v.$color-paper;
+  border: 1px solid v.$color-chrome-dark;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-card;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  &__body {
+    padding: v.$space-md;
+    flex: 1;
+  }
+
+  &__title {
+    margin: 0 0 v.$space-xs;
+    font-size: v.$font-size-md;
+  }
+
+  &__meta {
+    margin: 0;
+    color: v.$color-ink-soft;
+    font-size: v.$font-size-sm;
+  }
+
+  &--link:hover {
+    border-color: v.$color-leather;
+    box-shadow: 0 4px 12px rgba(35, 26, 18, 0.35);
+  }
+}
+
+// ---------- Rejilla de tarjetas ----------
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include m.tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ---------- Etiqueta ----------
+.tag {
+  display: inline-block;
+  padding: 0 v.$space-sm;
+  border-radius: v.$radius-sm;
+  background: v.$color-leather;
+  color: v.$color-white;
+  font-size: v.$font-size-xs;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &--green {
+    background: v.$color-racing-green;
+  }
+
+  &--burgundy {
+    background: v.$color-burgundy;
+  }
+}
+
+// ---------- Campos de formulario ----------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-xs;
+  margin-bottom: v.$space-md;
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__input {
+    padding: v.$space-sm;
+    border: v.$border-width solid v.$color-chrome-dark;
+    border-radius: v.$radius-sm;
+    background: v.$color-white;
+    color: v.$color-ink;
+    font: inherit;
+
+    &:hover {
+      border-color: v.$color-leather;
+    }
+
+    &--invalid {
+      border-color: v.$color-error;
+    }
+  }
+
+  &__error {
+    margin: 0;
+    color: v.$color-error;
+    font-size: v.$font-size-sm;
+    font-weight: 600;
+  }
+
+  &__help {
+    margin: 0;
+    color: v.$color-ink-soft;
+    font-size: v.$font-size-sm;
+  }
+}
+
+// ---------- Tabla ----------
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: v.$color-paper;
+
+  &__head {
+    background: v.$color-racing-green;
+    color: v.$color-white;
+    text-align: left;
+  }
+
+  &__cell {
+    padding: v.$space-sm v.$space-md;
+    border-bottom: 1px solid v.$color-chrome;
+    text-align: left;
+  }
+
+  &__time {
+    font-family: v.$font-mono;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+// ---------- Utilidades de accesibilidad ----------
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
