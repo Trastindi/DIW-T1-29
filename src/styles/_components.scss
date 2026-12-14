@@ -10,7 +10,8 @@
 }
 
 .page {
-  padding: v.$space-lg 0 v.$space-xxl;
+  padding-top: v.$space-lg;
+  padding-bottom: v.$space-xxl;
 }
 
 .page__title {
@@ -151,6 +152,8 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 
+  margin-right: v.$space-xs;
+
   &--green {
     background: v.$color-racing-green;
   }
@@ -203,6 +206,10 @@
 }
 
 // ---------- Tabla ----------
+.table-wrap {
+  overflow-x: auto;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

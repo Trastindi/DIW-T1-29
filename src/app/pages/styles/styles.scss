@@ -1,0 +1,147 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.guide {
+  &__block {
+    margin-bottom: v.$space-xl;
+  }
+
+  &__note {
+    color: v.$color-ink-soft;
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+  }
+
+  &__card {
+    max-width: 320px;
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 v.$space-lg;
+
+    @include m.tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+  padding: 0;
+  list-style: none;
+
+  @include m.tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include m.desktop {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  background: v.$color-paper;
+  border: 1px solid v.$color-chrome-dark;
+
+  &__color {
+    height: 70px;
+  }
+
+  &__name {
+    padding: v.$space-xs v.$space-sm 0;
+    font-weight: 700;
+  }
+
+  &__code {
+    padding: 0 v.$space-sm v.$space-xs;
+    font-size: v.$font-size-xs;
+  }
+}
+
+.type {
+  &__h1 {
+    font-family: v.$font-heading;
+    font-size: v.$font-size-xxl;
+    font-weight: 700;
+    line-height: 1.2;
+    color: v.$color-racing-green;
+  }
+
+  &__h2 {
+    font-family: v.$font-heading;
+    font-size: v.$font-size-xl;
+    font-weight: 700;
+    line-height: 1.2;
+    color: v.$color-racing-green;
+  }
+
+  &__h3 {
+    font-family: v.$font-heading;
+    font-size: v.$font-size-md;
+    font-weight: 700;
+    line-height: 1.2;
+    color: v.$color-racing-green;
+  }
+
+  &__body {
+    font-family: v.$font-body;
+  }
+
+  &__mono {
+    font-family: v.$font-mono;
+  }
+}
+
+// Estados forzados únicamente para demostración
+.demo-hover {
+  background: v.$color-racing-green-light;
+  border-color: v.$color-racing-green-light;
+}
+
+.demo-hover-secondary {
+  background: v.$color-burgundy-dark;
+  border-color: v.$color-burgundy-dark;
+}
+
+.demo-hover-outline {
+  background: v.$color-racing-green;
+  color: v.$color-white;
+}
+
+.demo-focus {
+  outline: 3px solid v.$color-gold;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px v.$color-racing-green-dark;
+}
+
+.spacing {
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: v.$space-md;
+    margin-bottom: v.$space-sm;
+  }
+
+  &__label {
+    min-width: 200px;
+  }
+
+  &__bar {
+    display: block;
+    height: 16px;
+    background: v.$color-leather;
+  }
+}

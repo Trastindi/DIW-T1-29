@@ -5,7 +5,8 @@
   display: flex;
   align-items: center;
   min-height: 360px;
-  margin: 0 (-(v.$space-md)) v.$space-xl;
+  margin: 0 0 v.$space-xl;
+  border-radius: v.$radius-md;
   padding: v.$space-xl v.$space-md;
   background:
     linear-gradient(rgba(7, 42, 29, 0.78), rgba(77, 20, 33, 0.78)),
@@ -15,8 +16,6 @@
   @include m.tablet {
     min-height: 460px;
     padding: v.$space-xxl;
-    margin: 0 0 v.$space-xl;
-    border-radius: v.$radius-md;
   }
 
   &__content {

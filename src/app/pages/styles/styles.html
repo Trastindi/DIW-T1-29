@@ -1,1 +1,129 @@
-<p>styles works!</p>
+<section aria-labelledby="titulo-guia">
+  <h1 id="titulo-guia" class="page__title">Guía de estilo</h1>
+  <p class="page__lead">Tokens de diseño definidos en <code>_variables.scss</code>, mostrados en vivo.</p>
+
+  <section class="guide__block" aria-labelledby="g-colores">
+    <h2 id="g-colores">Paleta cromática</h2>
+    <ul class="swatches">
+      @for (c of colores; track c.hex) {
+        <li class="swatch">
+          <span class="swatch__color" [style.background]="c.hex"></span>
+          <span class="swatch__name">{{ c.nombre }}</span>
+          <code class="swatch__code">{{ c.variable }} · {{ c.hex }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="guide__block" aria-labelledby="g-tipo">
+    <h2 id="g-tipo">Jerarquía tipográfica</h2>
+    <p class="guide__note">Titulares: Georgia (serif). Texto: Segoe UI / Helvetica. Datos técnicos: Courier New.</p>
+    <div class="type">
+      <p class="type__h1">Titular H1 · Rally Classic Motor</p>
+      <p class="type__h2">Titular H2 · Concentración histórica</p>
+      <p class="type__h3">Titular H3 · Vehículos destacados</p>
+      <p class="type__body">Texto base: la regularidad se mide en centésimas de segundo.</p>
+      <p class="type__mono">Dato técnico: 2.995 cc · 215 CV · 1954</p>
+    </div>
+  </section>
+
+  <section class="guide__block" aria-labelledby="g-botones">
+    <h2 id="g-botones">Botones y estados</h2>
+    <p class="guide__note">Reposo, hover, foco (usa el tabulador), activo y deshabilitado. Los estados forzados se muestran con clases de demostración.</p>
+    <div class="table-wrap"><table class="table">
+      <caption class="visually-hidden">Botones en todos sus estados</caption>
+      <thead>
+        <tr class="table__head">
+          <th class="table__cell" scope="col">Variante</th>
+          <th class="table__cell" scope="col">Normal</th>
+          <th class="table__cell" scope="col">Hover</th>
+          <th class="table__cell" scope="col">Foco</th>
+          <th class="table__cell" scope="col">Deshabilitado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="table__cell" scope="row">Primario</th>
+          <td class="table__cell"><button class="btn" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn demo-hover" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn demo-focus" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn" type="button" disabled>Botón</button></td>
+        </tr>
+        <tr>
+          <th class="table__cell" scope="row">Secundario</th>
+          <td class="table__cell"><button class="btn btn--secondary" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--secondary demo-hover-secondary" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--secondary demo-focus" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--secondary" type="button" disabled>Botón</button></td>
+        </tr>
+        <tr>
+          <th class="table__cell" scope="row">Contorno</th>
+          <td class="table__cell"><button class="btn btn--outline" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--outline demo-hover-outline" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--outline demo-focus" type="button">Botón</button></td>
+          <td class="table__cell"><button class="btn btn--outline" type="button" disabled>Botón</button></td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide__block" aria-labelledby="g-comp">
+    <h2 id="g-comp">Componentes base</h2>
+
+    <h3>Tarjeta y etiquetas</h3>
+    <div class="guide__row">
+      <article class="card guide__card">
+        <div class="card__body">
+          <h4 class="card__title">Jaguar E-Type</h4>
+          <p class="card__meta">1961 · 265 CV</p>
+          <span class="tag">Clásico</span>
+          <span class="tag tag--green">Verde</span>
+          <span class="tag tag--burgundy">Burdeos</span>
+        </div>
+      </article>
+    </div>
+
+    <h3>Campos de formulario</h3>
+    <div class="guide__fields">
+      <div class="field">
+        <label class="field__label" for="g-ok">Campo normal</label>
+        <input class="field__input" id="g-ok" type="text" value="Citroën" />
+        <p class="field__help">Texto de ayuda.</p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="g-err">Campo con error</label>
+        <input class="field__input field__input--invalid" id="g-err" type="text" value="abc" aria-invalid="true" />
+        <p class="field__error">Mensaje de error de validación.</p>
+      </div>
+    </div>
+
+    <h3>Tabla</h3>
+    <div class="table-wrap"><table class="table">
+      <caption class="visually-hidden">Ejemplo de tabla</caption>
+      <thead>
+        <tr class="table__head">
+          <th class="table__cell" scope="col">Hora</th>
+          <th class="table__cell" scope="col">Acto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="table__cell table__time" scope="row">10:30</th>
+          <td class="table__cell">Salida oficial</td>
+        </tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="guide__block" aria-labelledby="g-esp">
+    <h2 id="g-esp">Espaciados</h2>
+    <ul class="spacing">
+      @for (e of espaciados; track e.variable) {
+        <li class="spacing__item">
+          <code class="spacing__label">{{ e.variable }} · {{ e.valor }}</code>
+          <span class="spacing__bar" [style.width]="e.valor"></span>
+        </li>
+      }
+    </ul>
+  </section>
+</section>
