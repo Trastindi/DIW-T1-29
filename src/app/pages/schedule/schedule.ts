@@ -84,7 +84,7 @@ export class Schedule implements OnDestroy {
       acto: 'Entrega de trofeos y concurso de elegancia',
       lugar: 'Escenario principal',
     },
-    { hora: '19:30', acto: 'Clausura', lugar: 'Plaza final' },
+    { hora: '19:30', acto: 'Clausura', lugar: 'Clasicos Motor Club' },
   ];
 
   etapas = [
