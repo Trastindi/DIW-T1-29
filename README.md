@@ -1,12 +1,12 @@
-# I Rally & Concentración Histórica Classic Motor (DIW-T1-29)
+# I Rally & Concentración Histórica Classic Motor (DIW-T1-32)
 
 Frontend de la plataforma web oficial del I Rally & Concentración Histórica Classic Motor.
 Trabajo evaluable DIW-T1 · Joyfe · DAW · Navidad 2026/2027.
 
 ## Enlaces
 
-- Repositorio público: https://github.com/Trastindi/DIW-T1-29
-- Aplicación desplegada en producción: https://trastindi.github.io/DIW-T1-29/
+- Repositorio público: https://github.com/Trastindi/DIW-T1-32
+- Aplicación desplegada en producción: https://trastindi.github.io/DIW-T1-32/
 
 ## Tecnologías y decisiones
 
